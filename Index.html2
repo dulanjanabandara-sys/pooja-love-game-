@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja My Love</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+text-align:center;
+font-family:Arial;
+color:white;
+background:url("pooja.jpg") no-repeat center center fixed;
+background-size:cover;
+}
+
+h1{margin-top:10px;}
+#score,#level{font-size:20px;margin:5px;}
+
+.item{
+position:absolute;
+top:0;
+font-size:28px;
+cursor:pointer;
+}
+
+.firework{
+position:absolute;
+font-size:35px;
+animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+to{transform:scale(2);opacity:0;}
+}
+
+#proposal{
+display:none;
+position:fixed;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(0,0,0,0.8);
+padding:20px;
+border-radius:15px;
+}
+button{
+padding:10px 20px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{background:white;color:#ff4d6d;}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Pooja Love Game 💖</h1>
+<div id="score">Score: 0</div>
+<div id="level">Level: 1</div>
+
+<div id="proposal">
+<h2>💍 Pooja, Will You Be Mine Forever? 💖</h2>
+<button id="yes" onclick="finalLove()">YES 💖</button>
+<button id="no" onclick="moveNo()">NO 😜</button>
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let score=0;
+let level=1;
+let speed=4;
+
+function createItem(){
+let item=document.createElement("div");
+item.className="item";
+
+if(level==3 && Math.random()<0.3){
+item.innerHTML="💔";
+item.dataset.type="bad";
+}else{
+item.innerHTML="❤️";
+item.dataset.type="good";
+}
+
+item.style.left=Math.random()*90+"vw";
+document.body.appendChild(item);
+
+let fall=setInterval(()=>{
+item.style.top=(item.offsetTop+speed)+"px";
+if(item.offsetTop>window.innerHeight){
+item.remove();
+clearInterval(fall);
+}
+},30);
+
+item.onclick=function(){
+
+if(item.dataset.type=="good"){
+score+=10;
+}else{
+score-=20;
+if(score<0) score=0;
+}
+
+document.getElementById("score").innerHTML="Score: "+score;
+
+item.remove();
+clearInterval(fall);
+
+if(score>=100 && level==1){
+level=2;
+speed=7;
+document.getElementById("level").innerHTML="Level: 2 🔥";
+alert("🔥 Level 2 Started!");
+}
+
+if(score>=200 && level==2){
+level=3;
+speed=10;
+document.getElementById("level").innerHTML="Level: 3 💀";
+alert("💀 Level 3! Avoid Broken Hearts!");
+}
+
+if(score>=350){
+showFireworks();
+setTimeout(()=>{
+document.getElementById("proposal").style.display="block";
+},1500);
+}
+}
+}
+
+function showFireworks(){
+for(let i=0;i<25;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.innerHTML="🎆";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*80+"vh";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+}
+
+function finalLove(){
+alert("💖 Pooja, I Love You Forever Dulanjana 💖");
+}
+
+function moveNo(){
+let no=document.getElementById("no");
+no.style.position="absolute";
+no.style.left=Math.random()*80+"%";
+no.style.top=Math.random()*80+"%";
+}
+
+setInterval(createItem,900);
+</script>
+
+</body>
+</html>
